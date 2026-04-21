@@ -37,6 +37,16 @@ Go to **Settings → Data → Filament Data** to manage catalog entries.
 - **Delete** — remove an entry (does not affect existing spools)
 - **Filter** — filter by brand and material using the dropdowns, or type in the search box
 
+### Propagating Changes to Spools
+
+When you edit a catalog entry, a checkbox appears below the fields:
+
+> ☐ Update all spools with article number "…"
+
+When checked, saving the entry also updates every spool in your inventory that shares the same article number — overwriting their brand, material, subtype, color name, and color hex with the new catalog values. Spool-specific fields (weight, price, location, notes) are not touched.
+
+The checkbox is only available when the catalog entry has an article number. Its state is remembered across edits — if you tick it once, it stays ticked for subsequent edits until you uncheck it.
+
 ---
 
 ## CSV Import
