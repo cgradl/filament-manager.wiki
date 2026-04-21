@@ -94,3 +94,16 @@ Go to **Settings → Add-ons → Filament Manager → Log** in Home Assistant to
 - Any errors
 
 For detailed debugging, look for lines prefixed with the module name (e.g. `print_monitor`, `bambu_cloud_client`, `ha_publisher`).
+
+---
+
+## Reporting a Problem
+
+If you can't resolve an issue using the steps above, please open a bug report on GitHub:
+
+**[github.com/cgradl/filament-manager/issues](https://github.com/cgradl/filament-manager/issues)**
+
+When reporting, include:
+- A description of what you expected vs. what happened
+- The relevant lines from the add-on log (**Settings → Add-ons → Filament Manager → Log**)
+- Your add-on version (shown in the footer of the app)
