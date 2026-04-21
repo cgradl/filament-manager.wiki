@@ -1,0 +1,108 @@
+# Settings
+
+The Settings page is divided into five tabs.
+
+---
+
+## Printers
+
+Manage your Bambu Lab printers and their AMS configurations.
+
+### Adding a Printer
+
+Click **Add Printer** and fill in:
+- **Printer Name** — friendly label used throughout the app
+- **Device Serial** — select from the dropdown (populated from your connected Bambu Cloud account)
+- **AMS Units** — number of AMS units connected to this printer (1–4)
+
+See [[Configuration]] for the full setup flow.
+
+### Editing a Printer
+
+Click the **pencil icon** next to any printer to change its name or AMS unit count.
+
+### Auto-Deduct
+
+Toggle **Auto-deduct filament on print completion** per printer. When enabled, suggested filament usages from the Bambu Cloud task API are applied automatically without a confirmation step. When disabled (default), a yellow icon appears on the print row and you confirm the usage manually.
+
+### AMS Tray Assignment
+
+Expand a printer to see its AMS tray assignment table. Each slot shows the material and color currently reported by the printer. Use **Assign** to link a slot to a spool in your inventory, or **Auto-match** to let the app find the best match automatically.
+
+---
+
+## Cloud Config
+
+Configure the Bambu Lab Cloud connection.
+
+- Enter your **email** and **password** and click **Connect**
+- If 2FA is required, a code is sent to your email — enter it and click **Verify**
+- Once connected you can see all registered devices under **Bambu Lab Devices**
+- Click **Disconnect** to log out and stop MQTT connections
+
+See [[Configuration#connect-to-bambu-lab-cloud]] for full details.
+
+---
+
+## Data
+
+Manage the lists that appear as options throughout the app.
+
+| Tab | What it controls |
+|---|---|
+| **Spool Weights** | Empty spool tare weights per brand — used for the scale-reading calculator |
+| **Brands** | Filament brands shown in autocomplete/dropdowns |
+| **Materials** | Material types (PLA, PETG, ABS, etc.) |
+| **Subtypes** | Filament subtypes (Matte, Silk, CF, etc.) |
+| **Locations** | Purchase locations (Amazon, Aliexpress, etc.) |
+| **Storage** | Physical storage location labels |
+| **Filament Data** | [[Filament Catalog]] management |
+
+All lists support add and delete. Deleting a list entry does not affect spools or prints that reference it — the value is kept on those records.
+
+### Brand Spool Weights
+
+When you add a spool and enter a **scale reading** (total weight of filament + spool on a scale), the app uses the brand's tare weight to subtract the empty spool weight and calculate remaining filament.
+
+Set or edit these under **Data → Spool Weights**. Default entries are included for Bambu Lab (250g), SUNLU (225g), and Jayo (127g).
+
+---
+
+## Export / Import
+
+Four sub-tabs for data transfer. See the full [[Export and Import]] page for details.
+
+| Tab | Function |
+|---|---|
+| **Filament Manager** | Full JSON backup and restore of all data |
+| **Spools** | CSV export and import of spool inventory |
+| **Bambu Cloud** | Import recent print history from Bambu Cloud |
+| **Experimental** | Spoolman-compatible JSON export |
+
+---
+
+## Appearance
+
+### Display
+
+- **Actions at end** — moves edit/delete/history icons to the end of each list row instead of the beginning (useful on wider screens)
+
+### Regional Settings
+
+Override the timezone, currency, and country that the app inherits from Home Assistant. Useful if HA values are incorrect or if running standalone without HA.
+
+| Field | Example |
+|---|---|
+| Timezone | `Europe/Berlin` |
+| Currency | `EUR` |
+| Country | `DE` |
+
+Each field shows the current active value and its source (from HA or overridden). Click **Save** to apply.
+
+### Low Stock Alert Threshold
+
+Set the percentage below which spools are flagged as low stock. This threshold affects:
+- The **Low Stock Alerts** card on the Dashboard
+- The `sensor.filament_manager_low_stock_spools` HA sensor
+
+Default: **20%**. Valid range: 1–100.
