@@ -6,6 +6,8 @@ The Settings page is divided into five tabs.
 
 ## Printers
 
+![Settings – Printers](https://raw.githubusercontent.com/cgradl/filament-manager/master/filament_manager/docs/settings1.png)
+
 Manage your Bambu Lab printers and their AMS configurations.
 
 ### Adding a Printer
@@ -33,6 +35,8 @@ Expand a printer to see its AMS tray assignment table. Each slot shows the mater
 
 ## Cloud Config
 
+![Settings – Cloud Config](https://raw.githubusercontent.com/cgradl/filament-manager/master/filament_manager/docs/settings2.png)
+
 Configure the Bambu Lab Cloud connection.
 
 - Enter your **email** and **password** and click **Connect**
@@ -45,6 +49,8 @@ See [[Configuration#connect-to-bambu-lab-cloud]] for full details.
 ---
 
 ## Data
+
+![Settings – Data](https://raw.githubusercontent.com/cgradl/filament-manager/master/filament_manager/docs/settings3.png)
 
 Manage the lists that appear as options throughout the app.
 
@@ -70,6 +76,8 @@ Set or edit these under **Data → Spool Weights**. Default entries are included
 
 ## Export / Import
 
+![Settings – Export / Import](https://raw.githubusercontent.com/cgradl/filament-manager/master/filament_manager/docs/settings4.png)
+
 Four sub-tabs for data transfer. See the full [[Export and Import]] page for details.
 
 | Tab | Function |
@@ -82,6 +90,8 @@ Four sub-tabs for data transfer. See the full [[Export and Import]] page for det
 ---
 
 ## Appearance
+
+![Settings – Appearance](https://raw.githubusercontent.com/cgradl/filament-manager/master/filament_manager/docs/settings5.png)
 
 ### Display
 

@@ -2,6 +2,8 @@
 
 The Dashboard provides an at-a-glance overview of your filament inventory, costs, and print history.
 
+![Dashboard](https://raw.githubusercontent.com/cgradl/filament-manager/master/filament_manager/docs/dashboard.png)
+
 ---
 
 ## Summary Stats

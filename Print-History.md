@@ -2,6 +2,8 @@
 
 The Print History page shows all logged print jobs — both automatically detected prints from your Bambu printer and manually entered records.
 
+![Print History](https://raw.githubusercontent.com/cgradl/filament-manager/master/filament_manager/docs/prints.png)
+
 ---
 
 ## Automatic Print Detection

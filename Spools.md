@@ -11,6 +11,10 @@ Toggle between two layouts using the buttons in the top-right corner:
 - **Grid view** — spool cards with a color swatch, progress bar, and key stats
 - **Table view** — compact tabular layout with sortable/filterable columns (useful for large inventories)
 
+![Spools grid view](https://raw.githubusercontent.com/cgradl/filament-manager/master/filament_manager/docs/spools1.png)
+
+![Spools table view](https://raw.githubusercontent.com/cgradl/filament-manager/master/filament_manager/docs/spools2.png)
+
 ---
 
 ## Adding a Spool
