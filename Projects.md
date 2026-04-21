@@ -2,6 +2,8 @@
 
 Projects let you group related print jobs together — for example all parts that belong to a single build, or all prints for a specific client or purpose. The project view aggregates totals across all assigned prints so you can see the full picture at a glance.
 
+![Projects](https://raw.githubusercontent.com/cgradl/filament-manager/master/filament_manager/docs/projects.png)
+
 ---
 
 ## Creating a Project

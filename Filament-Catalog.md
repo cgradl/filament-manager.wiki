@@ -2,6 +2,8 @@
 
 The Filament Catalog is a master list of filament products — think of it as your personal filament database. Once products are in the catalog, adding new spools is faster because the form auto-fills from the catalog entry.
 
+![Filament Catalog](https://raw.githubusercontent.com/cgradl/filament-manager/master/filament_manager/docs/filamentcatalog.png)
+
 ---
 
 ## What the Catalog Stores
