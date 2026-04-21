@@ -76,7 +76,7 @@ If any AMS tray has filament loaded (material reported by the printer) but no sp
 
 ## Recent Prints
 
-The last 5 print jobs are shown with name, date, duration, and filament used. Click any row to navigate to the full print history.
+The last 5 print jobs are shown with name, date, duration, and filament used.
 
 ---
 
