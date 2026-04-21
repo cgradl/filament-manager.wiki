@@ -78,8 +78,3 @@ If any AMS tray has filament loaded (material reported by the printer) but no sp
 
 The last 5 print jobs are shown with name, date, duration, and filament used.
 
----
-
-## HA Connection Status
-
-A small indicator in the header shows whether the app can reach the Home Assistant Supervisor API. This is used for timezone/language detection and HA sensor push. It does not affect printer connectivity.
