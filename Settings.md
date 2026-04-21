@@ -27,6 +27,19 @@ Click the **pencil icon** next to any printer to change its name or AMS unit cou
 
 Toggle **Auto-deduct filament on print completion** per printer. When enabled, suggested filament usages from the Bambu Cloud task API are applied automatically without a confirmation step. When disabled (default), a yellow icon appears on the print row and you confirm the usage manually.
 
+### Energy Tracking
+
+Each printer can optionally track electricity consumption per print using Home Assistant sensors.
+
+| Field | Description |
+|---|---|
+| **Energy Sensor** | HA entity ID of a cumulative kWh sensor on the printer's power outlet (e.g. `sensor.shelly_energy_total`) |
+| **Electricity Price Sensor** | HA entity ID of a sensor or helper returning the price in €/kWh (e.g. `input_number.electricity_price`) |
+
+When configured, the app reads the energy sensor at print start and again at print end. The difference is stored as kWh consumed for that print. If a price sensor is also configured, the energy cost in € is calculated automatically.
+
+Both fields are optional. You can set just the energy sensor without a price sensor.
+
 ### AMS Tray Assignment
 
 Expand a printer to see its AMS tray assignment table. Each slot shows the material and color currently reported by the printer. Use **Assign** to link a slot to a spool in your inventory, or **Auto-match** to let the app find the best match automatically.

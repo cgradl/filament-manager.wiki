@@ -22,6 +22,8 @@ Each project is shown as a card with:
 - **Print count** — number of prints assigned
 - **Total filament** — combined grams across all prints (shown in kg)
 - **Total cost** — combined filament cost across all prints
+- **Total energy** — combined kWh consumed across all prints (shown when energy tracking is configured)
+- **Energy cost** — combined electricity cost across all prints (shown when a price sensor is configured)
 - **Total duration** — combined print time in hours
 - **Materials used** — list of materials (e.g. PLA, PETG) across all prints
 - **Nozzle diameters** — unique nozzle sizes used

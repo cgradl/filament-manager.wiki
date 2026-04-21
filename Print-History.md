@@ -74,6 +74,7 @@ Each print in the list shows:
 - **Date, printer, duration** on the second line
 - **Model file name** (if different from print name)
 - **Total grams and cost** on the right
+- **Energy** — kWh consumed and energy cost (€) shown below the filament cost, when available
 - **Action buttons**: edit, delete, and log usage (yellow, when pending)
 
 Click anywhere on the row (except action buttons) to expand it and see the full filament usage breakdown per spool.
