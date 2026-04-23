@@ -42,7 +42,14 @@ Both fields are optional. You can set just the energy sensor without a price sen
 
 ### AMS Tray Assignment
 
-Expand a printer to see its AMS tray assignment table. Each slot shows the material and color currently reported by the printer. Use **Assign** to link a slot to a spool in your inventory, or **Auto-match** to let the app find the best match automatically.
+Expand a printer to see its AMS tray assignment table. Each slot shows the material and color currently reported by the printer via MQTT. Use the dropdown to assign a slot to a spool manually, or use the auto-match buttons to let the app find the best candidate automatically.
+
+- **Sparkle button (✦)** next to a tray — suggests and assigns the single best matching spool for that slot
+- **Auto-match all** button — runs the match for every tray in the visible AMS unit in one step
+
+The sparkle button is **green** when the currently assigned spool is already the optimal choice, **amber** when a better candidate exists, and grey when no match is found.
+
+For a full explanation of how the matching algorithm selects and ranks candidates, see [[Spools#ams-auto-match--how-the-matching-logic-works]].
 
 ---
 
