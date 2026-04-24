@@ -105,7 +105,7 @@ Four sub-tabs for data transfer. See the full [[Export and Import]] page for det
 | **Filament Manager** | Full JSON backup and restore of all data |
 | **Spools** | CSV export and import of spool inventory |
 | **Bambu Cloud** | Import recent print history from Bambu Cloud |
-| **Experimental** | Spoolman-compatible JSON export |
+| **Experimental** | Spoolman-compatible JSON export and import from Spoolman |
 
 ---
 
