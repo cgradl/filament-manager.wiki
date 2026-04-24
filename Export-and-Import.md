@@ -66,15 +66,47 @@ Click **Import from Bambu Cloud**. The app fetches your most recent tasks from t
 
 ---
 
-## Experimental (Spoolman Export)
+## Experimental (Spoolman)
+
+### Export for Spoolman
 
 Click **Export for Spoolman** to download a JSON file in Spoolman's native spool response format. This can be used with standard Spoolman import tools.
 
 The export contains:
 - A deduplicated `filaments` array (one entry per unique brand + material + color + diameter combination)
-- A `spools` array with each spool linked to its filament type
+- A `spools` array with each spool linked to its filament type, including `archived`, `location`, and `article_number`
 
 > This export is one-way and experimental. Spoolman's import format may change.
+
+### Import from Spoolman
+
+Click **Import from Spoolman** and select a Spoolman JSON export file. This lets you migrate an existing Spoolman inventory into Filament Manager.
+
+**How to get the Spoolman export file:**
+- In the Spoolman web UI, go to **Settings → Export** and download the JSON export
+- Or fetch it directly from the Spoolman API: `GET /api/v1/export/spools?fmt=json`
+
+**What gets imported:**
+
+| Spoolman field | FM field |
+|---|---|
+| `filament.vendor.name` | Brand |
+| `filament.material` | Material |
+| `filament.name` | Color name |
+| `filament.color_hex` | Color (hex) |
+| `filament.article_number` | Article number |
+| `filament.weight` / `initial_weight` | Nominal weight |
+| `filament.diameter` | Diameter |
+| `remaining_weight` | Remaining weight |
+| `spool_weight` | Empty spool tare |
+| `price` | Purchase price |
+| `location` | Storage location |
+| `comment` / `lot_nr` | Notes |
+| `archived` | Archived flag |
+
+**What is not imported:** print history (Spoolman has no print records), AMS slot assignments, subtypes, purchase date, purchase location, custom reference number.
+
+Import is **additive** — existing FM spools are never modified. Spoolman IDs are not preserved; new FM IDs are assigned. Running the import twice on the same file will create duplicate spools.
 
 ---
 
