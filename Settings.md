@@ -40,6 +40,17 @@ When configured, the app reads the energy sensor at print start and again at pri
 
 Both fields are optional. You can set just the energy sensor without a price sensor.
 
+### Standby Energy Consumption
+
+When an energy sensor is configured, the app also tracks electricity consumed while the printer is **idle between prints** — power used by the printer's electronics, heated bed cool-down, and any always-on components.
+
+- **Measurement window:** from when a print completes to when the next print begins
+- **Paused while offline:** if the printer disconnects from MQTT (powered off or network loss), standby measurement is paused and resumes when the printer reconnects in idle state
+- The accumulated standby total is shown under the printer's energy tracking section in Settings
+- Click **Reset** to zero the counter (e.g. after a firmware update or if the value looks wrong)
+
+Standby energy is tracked separately from per-print energy and is not included in print cost calculations.
+
 ### AMS Tray Assignment
 
 Expand a printer to see its AMS tray assignment table. Each slot shows the material and color currently reported by the printer via MQTT. Use the dropdown to assign a slot to a spool manually, or use the auto-match buttons to let the app find the best candidate automatically.

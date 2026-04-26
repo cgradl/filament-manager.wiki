@@ -12,8 +12,8 @@ Click **Export Data** to download a JSON file containing:
 
 - All spools
 - All print jobs and their filament usage records
-- All projects
-- Printer configurations
+- All projects and their print assignments (including test-print flags)
+- Printer configurations (including accumulated standby energy)
 - All settings lists (brands, materials, subtypes, locations, brand weights, filament catalog)
 - User preferences (timezone, currency, country, low-stock threshold)
 
@@ -25,8 +25,8 @@ Click **Import Data** and select a previously exported JSON file. Import is **ad
 
 - Spools are always added as new entries (no duplicate detection)
 - Print jobs are always added as new entries
-- Projects are recreated and print-to-project links are remapped correctly
-- Printer configs are skipped if a printer with the same serial already exists
+- Projects are recreated and print-to-project links are remapped correctly, including test-print flags
+- Printer configs are skipped if a printer with the same serial already exists; standby energy is restored for new configs
 - Settings list items (brands, materials, etc.) are skipped if the same name already exists
 - Filament catalog entries are deduplicated by article number (if set) or by brand + material + color name
 

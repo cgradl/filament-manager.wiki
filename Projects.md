@@ -19,16 +19,28 @@ Projects let you group related print jobs together — for example all parts tha
 
 Each project is shown as a card with:
 
-- **Print count** — number of prints assigned
+- **Print count** — number of prints assigned (test prints shown with a flask icon if any exist)
 - **Total filament** — combined grams across all prints (shown in kg)
-- **Total cost** — combined filament cost across all prints
+- **Total cost** — combined filament + energy cost across all prints
 - **Total energy** — combined kWh consumed across all prints (shown when energy tracking is configured)
 - **Energy cost** — combined electricity cost across all prints (shown when a price sensor is configured)
 - **Total duration** — combined print time in hours
 - **Materials used** — list of materials (e.g. PLA, PETG) across all prints
 - **Nozzle diameters** — unique nozzle sizes used
 
-Click anywhere on the card header to expand it and see the individual print jobs assigned to it.
+Click anywhere on the card header to expand it and see the individual print jobs assigned to it. Each print row shows the material cost, energy consumption + cost, and total cost. A flask button on each row lets you toggle the test print flag (see below).
+
+---
+
+## Test Prints
+
+A print can be flagged as a **test print** within a project. This is useful for distinguishing calibration or prototype prints from production prints when reviewing project costs.
+
+To toggle the flag, expand a project card and click the **flask icon** (🧪) on any print row. An amber flask means the print is marked as a test print; a grey flask means it is not.
+
+The test-print flag is stored per project — the same print can be a test in one project and a regular print in another (though assigning the same print to multiple projects is uncommon).
+
+Project totals are not split by test/normal in the card header, but the per-print cost detail in the expanded view makes it straightforward to review what was spent on test prints versus finished parts.
 
 ---
 
