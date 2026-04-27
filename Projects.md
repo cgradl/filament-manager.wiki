@@ -40,7 +40,7 @@ To toggle the flag, expand a project card and click the **flask icon** (🧪) on
 
 The test-print flag is stored per project — the same print can be a test in one project and a regular print in another (though assigning the same print to multiple projects is uncommon).
 
-Project totals are not split by test/normal in the card header, but the per-print cost detail in the expanded view makes it straightforward to review what was spent on test prints versus finished parts.
+When a project contains at least one test print, a **summary row** at the bottom of the expanded print list shows totals split into **Production** and **Test** — print count, filament used (kg), material + energy cost, and energy consumed (kWh, when energy tracking is configured). This makes it easy to see at a glance what was actually spent on finished parts versus calibration runs.
 
 ---
 

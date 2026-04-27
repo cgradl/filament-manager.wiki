@@ -89,6 +89,8 @@ The search box in the top-right filters prints by name, printer name, material, 
 
 ### Date Filters
 
+The date filter bar stays visible at the top of the page while you scroll through print history, so you can always change the time range without scrolling back up.
+
 Use the date filter bar to narrow results by time period:
 
 | Filter | Options |

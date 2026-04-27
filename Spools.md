@@ -6,6 +6,8 @@ The Spools page is the core inventory management screen. It shows all your filam
 
 ## Views
 
+The toolbar at the top of the page — including the view toggle, archive toggle, and **Add Spool** button — stays visible while scrolling, so you can add or switch views without scrolling back to the top.
+
 Toggle between two layouts using the buttons in the top-right corner:
 
 - **Grid view** — spool cards with a color swatch, progress bar, and key stats

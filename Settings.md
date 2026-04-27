@@ -97,6 +97,8 @@ Manage the lists that appear as options throughout the app.
 
 All lists support add and delete. Deleting a list entry does not affect spools or prints that reference it — the value is kept on those records.
 
+The **add row** at the top of each list sticks in place while scrolling, so you can add new entries without scrolling back to the top even on long lists. The Filament Catalog title and action buttons (Export / Import / Add) also stay visible at the top while browsing a large catalog.
+
 ### Brand Spool Weights
 
 When you add a spool and enter a **scale reading** (total weight of filament + spool on a scale), the app uses the brand's tare weight to subtract the empty spool weight and calculate remaining filament.
