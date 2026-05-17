@@ -72,6 +72,10 @@ After a print finishes, the app calls the Bambu Cloud **task API** to retrieve p
 
 This data becomes the **suggested usages** shown in the confirmation dialog. The values come from Bambu's cloud calculation — they are generally accurate but you can adjust them before confirming.
 
+### AMS HT (N3S) Support
+
+Bambu's N3S/AMS HT units use a different slot-index encoding than standard AMS. Standard AMS encodes the active slot as `ams_id × 4 + slot_id` (0-based); N3S units instead use the raw AMS unit ID directly (values 128–152). Filament Manager handles both encodings, so AMS HT slots are tracked and assigned correctly alongside any standard AMS units on the same printer.
+
 ---
 
 ## Live Print Status
