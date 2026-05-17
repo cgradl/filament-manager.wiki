@@ -110,35 +110,52 @@ Filament Manager can synchronise your spool inventory with the **Bambu Lab filam
 
 Go to **Settings → Cloud Config** and scroll down to the **Filament Sync** card. You must be connected to Bambu Cloud first.
 
-Choose a **direction**:
-- **Pull only** — import spools from Bambu Cloud into your local inventory; creates new spools for unknown entries and updates existing ones
-- **Push only** — export your local inventory to Bambu Cloud; creates cloud records for spools not yet in the library and updates existing linked records
-- **Bidirectional** — pull first, then push
+Choose a **sync mode**:
 
-Then click **Pull from Cloud** or **Push to Cloud** to sync immediately.
+| Mode | What it does |
+|---|---|
+| **Off** | Sync is disabled (default) |
+| **Bambu → FM** | Import spools from the Bambu filament library into FM |
+| **FM → Bambu** | Push your FM inventory to the Bambu filament library |
+| **Bidirectional** | Match and sync in both directions |
+
+### How sync works
+
+Clicking **Sync Now…** opens a **review modal** before any changes are made. The app fetches your Bambu filament library, compares it with your local spools, and presents a plan for you to confirm.
+
+The modal has four sections:
+
+**Already linked** — spools that are already paired with a Bambu record. Their weight will be updated automatically.
+
+**Match suggestions** — the app scores each potential local↔Bambu pairing by material, brand, colour, and weight. Suggestions with ≥ 80% confidence are pre-checked; lower-confidence ones are shown unchecked. You can check or uncheck any suggestion before applying.
+
+**Import from Bambu / Push to Bambu** — spools that exist only on one side. Each item has a checkbox so you can pick which ones to create.
+
+**Deleted from Bambu** — local spools whose Bambu record no longer exists. Choose per item: **Archive** (recommended), **Keep** (unlink only), or **Delete**.
+
+Click **Apply** to execute the confirmed plan.
 
 ### Linked spools
 
-When a spool is successfully synced with Bambu Cloud, it gets a **Bambu ID** stored internally. This is used to match the same spool on future syncs. Linked spools show a small **Bambu** cloud badge in the spool grid and table.
+Once a spool is matched or imported, a **Bambu ID** is stored internally and used to recognise the same spool on future syncs. Linked spools show a small cloud badge in the spool grid and table.
 
 ### Field mapping
 
-| Bambu Cloud | Local spool |
+| Bambu Cloud field | FM spool field |
 |---|---|
 | `filamentVendor` | Brand |
 | `filamentType` | Material |
-| `filamentName` | Color name |
 | `color` | Color hex (#RRGGBB) |
 | `totalNetWeight` | Initial weight (g) |
 | `netWeight` | Current weight (g) |
+| `filamentName` | Notes (product name, not used as colour label) |
 | `note` | Notes |
 
 ### Notes
 
 - This feature is **experimental**. The Bambu filament API is not publicly documented.
-- On a pull, the cloud is treated as authoritative — cloud values overwrite local values for linked spools.
-- On a push, local values overwrite cloud values for linked spools.
-- Archived spools are excluded from push operations.
+- Archived spools are excluded from all sync operations.
+- The sync is always manual — there is no background automatic sync.
 
 ---
 
