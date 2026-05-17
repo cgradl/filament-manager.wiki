@@ -98,6 +98,46 @@ Multiple Bambu Lab printers on the same account are all supported. Add each prin
 
 ---
 
+## Filament Sync (Experimental)
+
+Filament Manager can synchronise your spool inventory with the **Bambu Lab filament library** — the same list you see in Bambu Studio's filament manager.
+
+### Setup
+
+Go to **Settings → Cloud Config** and scroll down to the **Filament Sync** card. You must be connected to Bambu Cloud first.
+
+Choose a **direction**:
+- **Pull only** — import spools from Bambu Cloud into your local inventory; creates new spools for unknown entries and updates existing ones
+- **Push only** — export your local inventory to Bambu Cloud; creates cloud records for spools not yet in the library and updates existing linked records
+- **Bidirectional** — pull first, then push
+
+Then click **Pull from Cloud** or **Push to Cloud** to sync immediately.
+
+### Linked spools
+
+When a spool is successfully synced with Bambu Cloud, it gets a **Bambu ID** stored internally. This is used to match the same spool on future syncs. Linked spools show a small **Bambu** cloud badge in the spool grid and table.
+
+### Field mapping
+
+| Bambu Cloud | Local spool |
+|---|---|
+| `filamentVendor` | Brand |
+| `filamentType` | Material |
+| `filamentName` | Color name |
+| `color` | Color hex (#RRGGBB) |
+| `totalNetWeight` | Initial weight (g) |
+| `netWeight` | Current weight (g) |
+| `note` | Notes |
+
+### Notes
+
+- This feature is **experimental**. The Bambu filament API is not publicly documented.
+- On a pull, the cloud is treated as authoritative — cloud values overwrite local values for linked spools.
+- On a push, local values overwrite cloud values for linked spools.
+- Archived spools are excluded from push operations.
+
+---
+
 ## Crash Recovery
 
 If the add-on restarts mid-print, the app recovers gracefully:

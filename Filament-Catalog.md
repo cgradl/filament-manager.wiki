@@ -37,13 +37,17 @@ Go to **Settings → Data → Filament Data** to manage catalog entries.
 - **Delete** — remove an entry (does not affect existing spools)
 - **Filter** — filter by brand and material using the dropdowns, or type in the search box
 
+### Color Hex Validation
+
+The Color Hex field requires a valid 6-digit hex code (e.g. `FF5733`). If the typed value is incomplete or contains invalid characters, the input turns red and the Save / Add button is disabled until the value is corrected. The colour picker always produces a valid value, so errors can only occur when typing manually.
+
 ### Propagating Changes to Spools
 
 When you edit a catalog entry, a checkbox appears below the fields:
 
 > ☐ Update all spools with article number "…"
 
-When checked, saving the entry also updates every spool in your inventory that shares the same article number — overwriting their brand, material, subtype, color name, and color hex with the new catalog values. Spool-specific fields (weight, price, location, notes) are not touched.
+When checked, saving the entry updates every spool in your inventory that shares the same article number. Only the fields you actually changed in this edit are written to the matching spools — fields you did not touch are left exactly as they are. Spool-specific fields (weight, price, location, notes) are never affected.
 
 The checkbox is only available when the catalog entry has an article number. Its state is remembered across edits — if you tick it once, it stays ticked for subsequent edits until you uncheck it.
 
