@@ -23,6 +23,8 @@ Click the scale icon to open the **Log Filament Usage** dialog:
 - Gram values are pre-filled from the cloud data — verify and adjust if needed
 - Click **Save Usage** to confirm — spool weights are updated immediately
 
+**Multi-spool prints:** when a print used more than one tray (e.g. two different materials, or the AMS auto-switched to a backup spool of the same material), the dialog shows a row for each tray involved. Rows derived from Bambu Cloud data are marked exact; rows where the app estimated the split from the total weight are marked *estimated* so you know to double-check the values before saving.
+
 Once usage is confirmed, the yellow icon disappears and the print shows total grams and cost.
 
 > **Tip:** If auto-deduct is enabled on the printer, confirmation is skipped and usages are applied automatically. See [[Configuration#auto-deduct]].
