@@ -25,6 +25,8 @@ Click the scale icon to open the **Log Filament Usage** dialog:
 
 **Multi-spool prints:** when a print used more than one tray (e.g. two different materials, or the AMS auto-switched to a backup spool of the same material), the dialog shows a row for each tray involved. Rows derived from Bambu Cloud data are marked exact; rows where the app estimated the split from the total weight are marked *estimated* so you know to double-check the values before saving.
 
+**Unmatched trays:** if a tray shows *"Spool not matched"* in yellow, the app could not identify which spool was in that slot (for example, you loaded a new spool into the AMS just before the print and hadn't yet assigned it in Filament Manager). You can assign the spool in **Settings → Printers** without closing this dialog, then click the small **Reload** button next to the warning to re-fetch the current slot assignments — the row will update to show the newly assigned spool.
+
 Once usage is confirmed, the yellow icon disappears and the print shows total grams and cost.
 
 > **Tip:** If auto-deduct is enabled on the printer, confirmation is skipped and usages are applied automatically. See [[Configuration#auto-deduct]].
