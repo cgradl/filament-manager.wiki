@@ -36,6 +36,7 @@ Click **Add Spool** and fill in the form:
 | **Subtype / Subtype 2** | Optional qualifiers (Matte, Silk, CF, etc.) |
 | **Color Name** | Human-readable color name (e.g. "Bambu Green") |
 | **Color Swatch** | Hex color picker for visual identification |
+| **Color 2–4 (optional)** | Additional hex color fields for multicolor filaments (silk duo, marble, gradient); shown as extra color dots in the spool list; not used in AMS matching |
 | **Article No.** | Product article number — links to the [[Filament Catalog]] for auto-fill |
 
 ### Weight

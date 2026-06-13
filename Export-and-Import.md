@@ -40,7 +40,7 @@ Click **Import Data** and select a previously exported JSON file. Import is **ad
 
 Click **Export Spools as CSV** to download a semicolon-delimited CSV with all spool fields including computed `remaining_pct` and `price_per_kg`. Compatible with Excel (UTF-8 BOM is included).
 
-Columns exported: `id`, `custom_id`, `brand`, `material`, `subtype`, `subtype2`, `color_name`, `color_hex`, `diameter_mm`, `initial_weight_g`, `current_weight_g`, `spool_weight_g`, `remaining_pct`, `purchase_price`, `price_per_kg`, `purchased_at`, `purchase_location`, `storage_location`, `article_number`, `ams_slot`, `notes`
+Columns exported: `id`, `custom_id`, `brand`, `material`, `subtype`, `subtype2`, `color_name`, `color_hex`, `color2_hex`, `color3_hex`, `color4_hex`, `diameter_mm`, `initial_weight_g`, `current_weight_g`, `spool_weight_g`, `remaining_pct`, `purchase_price`, `price_per_kg`, `purchased_at`, `purchase_location`, `storage_location`, `article_number`, `ams_slot`, `notes`
 
 ### Import
 

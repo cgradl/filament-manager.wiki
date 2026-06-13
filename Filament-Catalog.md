@@ -18,13 +18,14 @@ Each catalog entry holds:
 | Subtype 2 | Second optional qualifier |
 | Color Name | Human-readable color name |
 | Color Hex | Hex color code for visual identification |
+| Color 2–4 | Optional extra hex color fields for multicolor filaments (silk duo, marble, gradient); shown as additional color dots in the catalog table; not used in AMS matching |
 | Article No. | Product article number (barcode / SKU) |
 
 ---
 
 ## Using Catalog Entries When Adding Spools
 
-When filling out the spool form, type or scan the **Article No.** in the corresponding field. If the article number matches a catalog entry, the form auto-fills brand, material, subtype, color name, and color hex — you only need to enter the weight and purchase details.
+When filling out the spool form, type or scan the **Article No.** in the corresponding field. If the article number matches a catalog entry, the form auto-fills brand, material, subtype, color name, color hex, and any extra color fields (Color 2–4) — you only need to enter the weight and purchase details.
 
 ---
 
