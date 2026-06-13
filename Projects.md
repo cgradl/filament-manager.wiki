@@ -25,7 +25,7 @@ Each project is shown as a card with:
 - **Total energy** — combined kWh consumed across all prints (shown when energy tracking is configured)
 - **Energy cost** — combined electricity cost across all prints (shown when a price sensor is configured)
 - **Total duration** — combined print time in hours
-- **Materials used** — list of materials (e.g. PLA, PETG) across all prints
+- **Filament breakdown** — color-coded list showing each material used, its color, and grams consumed across all prints in the project; sorted by grams (highest first)
 - **Nozzle diameters** — unique nozzle sizes used
 
 Click anywhere on the card header to expand it and see the individual print jobs assigned to it. Each print row shows the material cost, energy consumption + cost, and total cost. A flask button on each row lets you toggle the test print flag (see below).

@@ -4,7 +4,7 @@ Filament Manager automatically pushes three sensor entities to Home Assistant vi
 
 ---
 
-## The Three Sensors
+## The Four Sensors
 
 ### `sensor.filament_manager_pending_usages`
 
@@ -52,6 +52,31 @@ This sensor helps you catch cases where you've loaded a spool into the AMS but h
 
 ---
 
+### `sensor.filament_manager_last_print`
+
+**The name of the most recently completed print job.**
+
+The state is the print name (up to 200 characters). If no print has completed yet, the state is `–`.
+
+| Attribute | Description |
+|---|---|
+| `friendly_name` | Filament Manager: Last Print |
+| `icon` | `mdi:printer-3d` |
+| `printer` | Name of the printer that ran the job |
+| `started_at` | ISO 8601 timestamp of when the print started |
+| `finished_at` | ISO 8601 timestamp of when the print finished |
+| `duration_seconds` | Print duration in seconds |
+| `success` | `true` if the print finished successfully, `false` if it failed |
+| `total_grams` | Total filament used in grams (across all spools) |
+| `total_cost` | Total material + energy cost |
+| `energy_kwh` | Energy consumed in kWh (if energy tracking is configured) |
+| `url` | Model URL (MakerWorld, Printables, etc.) if set |
+| `materials` | List of material names used (e.g. `["PLA", "PETG"]`) |
+
+This sensor is useful for triggering automations when a print completes — for example, sending a Telegram notification with the print name and how much filament was used.
+
+---
+
 ## Update Timing
 
 Sensors are pushed to HA:
@@ -61,7 +86,7 @@ Sensors are pushed to HA:
 - **Immediately after** a print job closes
 - **Immediately after** a spool weight changes
 - **Immediately after** the low-stock threshold is changed in Settings
-- **Immediately when HA restarts** — the add-on subscribes to the `homeassistant_started` event via WebSocket and re-creates all three sensors the moment HA comes back online
+- **Immediately when HA restarts** — the add-on subscribes to the `homeassistant_started` event via WebSocket and re-creates all four sensors the moment HA comes back online
 
 ---
 
@@ -96,6 +121,22 @@ action:
       title: "Low filament stock"
       message: >
         Low on: {{ state_attr('sensor.filament_manager_low_stock_spools', 'spools') | join(', ') }}
+```
+
+Example print-finished Telegram notification using `sensor.filament_manager_last_print`:
+
+```yaml
+trigger:
+  - platform: state
+    entity_id: sensor.filament_manager_last_print
+action:
+  - service: notify.telegram
+    data:
+      message: >
+        ✅ Print finished: {{ states('sensor.filament_manager_last_print') }}
+        Filament: {{ state_attr('sensor.filament_manager_last_print', 'total_grams') }} g
+        ({{ state_attr('sensor.filament_manager_last_print', 'materials') | join(', ') }})
+        Cost: €{{ state_attr('sensor.filament_manager_last_print', 'total_cost') }}
 ```
 
 ---
