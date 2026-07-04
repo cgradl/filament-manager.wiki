@@ -23,14 +23,13 @@ The file is named `filament_manager_export.json`.
 
 Click **Import Data** and select a previously exported JSON file. Import is **additive** — existing records are never deleted or overwritten:
 
-- Spools are always added as new entries (no duplicate detection)
-- Print jobs are always added as new entries
-- Projects are recreated and print-to-project links are remapped correctly, including test-print flags
+- Spools, projects, and print jobs that already exist are recognised and skipped, so importing the same file twice does not create duplicates
+- Print-to-project links are remapped correctly, including test-print flags
 - Printer configs are skipped if a printer with the same serial already exists; standby energy is restored for new configs
 - Settings list items (brands, materials, etc.) are skipped if the same name already exists
 - Filament catalog entries are deduplicated by article number (if set) or by brand + material + color name
 
-> **Note:** Running import twice on the same file will duplicate spools and print jobs. Use import to migrate to a new HA instance, not as a recurring sync.
+> **Note:** Duplicate detection relies on timestamps preserved in the export file. Very old exports created before this feature may still import spools as new entries.
 
 ---
 
@@ -38,7 +37,7 @@ Click **Import Data** and select a previously exported JSON file. Import is **ad
 
 ### Export
 
-Click **Export Spools as CSV** to download a semicolon-delimited CSV with all spool fields including computed `remaining_pct` and `price_per_kg`. Compatible with Excel (UTF-8 BOM is included).
+Click **Export Spools as CSV** to download a comma-delimited CSV with all spool fields including computed `remaining_pct` and `price_per_kg`. Compatible with Excel (UTF-8 BOM is included).
 
 Columns exported: `id`, `custom_id`, `brand`, `material`, `subtype`, `subtype2`, `color_name`, `color_hex`, `color2_hex`, `color3_hex`, `color4_hex`, `diameter_mm`, `initial_weight_g`, `current_weight_g`, `spool_weight_g`, `remaining_pct`, `purchase_price`, `price_per_kg`, `purchased_at`, `purchase_location`, `storage_location`, `article_number`, `ams_slot`, `notes`
 
@@ -49,6 +48,8 @@ Click **Import Spools CSV** and select a CSV file (comma or semicolon delimited,
 Import behavior:
 - If the row has an `id` that matches an existing spool → **update** that spool
 - If the row has no `id` or an unknown `id` → **create** a new spool
+- Only the columns present in the file are touched — you can delete columns you don't want to change before importing, and the missing fields keep their current values
+- New rows need at least a filled `initial_weight_g`; rows without it are skipped (an empty `current_weight_g` defaults to the initial weight)
 
 This makes the CSV import suitable for bulk editing: export, modify in Excel, re-import to update.
 

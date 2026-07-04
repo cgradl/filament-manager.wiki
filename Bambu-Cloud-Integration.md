@@ -139,6 +139,14 @@ Click **Apply** to execute the confirmed plan.
 
 Once a spool is matched or imported, a **Bambu ID** is stored internally and used to recognise the same spool on future syncs. Linked spools show a small cloud badge in the spool grid and table.
 
+### Automatic weight updates for linked spools
+
+When the sync mode is **Push** or **Bidirectional**, weight changes to a linked spool are sent to the Bambu filament library automatically in the background — no need to run a manual sync. This covers every way a spool's weight can change: editing the spool, logging print usage, automatic deduction after a print, deleting a print (which restores weight), and weight corrections from the history view.
+
+When a linked spool reaches **0 g**, its entry is removed from the Bambu library (Bambu has no archive concept) and the link is cleared locally — the spool itself stays in Filament Manager.
+
+With sync mode **Off** or **Pull**, nothing is ever written to your Bambu library automatically.
+
 ### Field mapping
 
 | Bambu Cloud field | FM spool field |
@@ -155,7 +163,7 @@ Once a spool is matched or imported, a **Bambu ID** is stored internally and use
 
 - This feature is **experimental**. The Bambu filament API is not publicly documented.
 - Archived spools are excluded from all sync operations.
-- The sync is always manual — there is no background automatic sync.
+- The full inventory sync (matching, importing, pushing new spools) is always manual via **Sync Now…** — only weight updates for already-linked spools happen automatically, and only in Push or Bidirectional mode.
 
 ---
 

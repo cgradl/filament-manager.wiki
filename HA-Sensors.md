@@ -4,7 +4,7 @@ Filament Manager automatically pushes three sensor entities to Home Assistant vi
 
 ---
 
-## The Four Sensors
+## The Sensors
 
 ### `sensor.filament_manager_pending_usages`
 
@@ -34,6 +34,36 @@ The threshold is the percentage configured in **Settings → Appearance → Low 
 | `icon` | `mdi:spool` |
 | `threshold_pct` | The currently configured threshold |
 | `spools` | List of spool names (brand + material + color) below threshold |
+
+---
+
+### `sensor.filament_manager_total_spools`
+
+**How many spools are currently in active inventory (not archived).**
+
+Archived spools are excluded — this reflects what is actually on your shelf and available for printing.
+
+| Attribute | Description |
+|---|---|
+| `friendly_name` | Filament Manager: Total Spools |
+| `unit_of_measurement` | spools |
+| `icon` | `mdi:package-variant` |
+| `by_material` | Dict of material → count, e.g. `{PLA: 5, PETG: 2}`, sorted alphabetically |
+
+---
+
+### `sensor.filament_manager_consumed_spools`
+
+**How many spools have been fully used up (current weight = 0 g).**
+
+Counts all spools with zero remaining weight, whether archived or not. This gives you a lifetime count of how many spools your printer has consumed.
+
+| Attribute | Description |
+|---|---|
+| `friendly_name` | Filament Manager: Consumed Spools |
+| `unit_of_measurement` | spools |
+| `icon` | `mdi:package-variant-remove` |
+| `by_material` | Dict of material → count, e.g. `{PLA: 12, PETG: 3}`, sorted alphabetically |
 
 ---
 
@@ -77,6 +107,35 @@ This sensor is useful for triggering automations when a print completes — for 
 
 ---
 
+### `sensor.filament_manager_printer_<name>_status`
+
+**Current state of each active printer** — one entity is created per printer configured in Settings → Printers. The entity ID is derived from the printer name (lowercased, spaces and special characters replaced by underscores).
+
+For example, a printer named **"My P1S"** → `sensor.filament_manager_printer_my_p1s_status`.
+
+The state reflects the live MQTT data from Bambu Cloud:
+
+| State | Meaning |
+|---|---|
+| `running` | Print is in progress |
+| `idle` | Printer is idle / ready |
+| `paused` | Print is paused |
+| `finished` | Last print finished successfully |
+| `failed` | Last print failed |
+| `offline` | No MQTT data received yet (printer may be off or disconnecting) |
+
+| Attribute | Description |
+|---|---|
+| `friendly_name` | Filament Manager: {printer name} |
+| `icon` | `mdi:printer-3d-nozzle` |
+| `printer` | Printer name as configured |
+| `mc_percent` | Print progress 0–100 (null when idle) |
+| `mc_remaining_time` | Estimated remaining time in minutes (null when idle) |
+| `subtask_name` | File name being printed (null when idle) |
+| `gcode_state` | Raw Bambu gcode_state string (null when offline) |
+
+---
+
 ## Update Timing
 
 Sensors are pushed to HA:
@@ -86,7 +145,7 @@ Sensors are pushed to HA:
 - **Immediately after** a print job closes
 - **Immediately after** a spool weight changes
 - **Immediately after** the low-stock threshold is changed in Settings
-- **Immediately when HA restarts** — the add-on subscribes to the `homeassistant_started` event via WebSocket and re-creates all four sensors the moment HA comes back online
+- **Immediately when HA restarts** — the add-on subscribes to the `homeassistant_started` event via WebSocket and re-creates all sensors the moment HA comes back online
 
 ---
 
