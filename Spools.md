@@ -50,7 +50,7 @@ Click **Add Spool** and fill in the form:
 ### Purchase
 | Field | Description |
 |---|---|
-| **Purchase Price** | Total paid for this spool |
+| **Purchase Price** | Total paid for this spool — both `11.59` and `11,59` are accepted; the field shows your configured currency next to it |
 | **Purchase Date** | Date of purchase |
 | **Purchase Location** | Shop or supplier |
 | **Storage Location** | Physical location (shelf, drawer, etc.) |
@@ -108,7 +108,7 @@ In **Table view**, each column has its own filter input:
 - Text columns: substring match
 - Percentage columns: supports `=`, `>=`, `<` operators (e.g. `< 20`)
 - Weight columns: threshold comparisons in kg
-- Price columns: threshold comparisons in €
+- Price columns: threshold comparisons in your configured currency
 - Date columns: `DD.MM.YYYY` format
 
 ---

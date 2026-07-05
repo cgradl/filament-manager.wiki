@@ -142,6 +142,8 @@ Override the timezone, currency, and country that the app inherits from Home Ass
 
 Each field shows the current active value and its source (from HA or overridden). Click **Save** to apply.
 
+The configured currency is used everywhere money is shown — dashboard totals and charts, spool prices, print costs, project summaries, and the energy price preview — with the symbol placed according to your language (e.g. `19,99 €` in German, `$19.99` in English).
+
 ### Low Stock Alert Threshold
 
 Set the percentage below which spools are flagged as low stock. This threshold affects:
