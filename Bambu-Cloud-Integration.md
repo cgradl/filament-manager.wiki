@@ -156,7 +156,7 @@ With sync mode **Off** or **Pull**, nothing is ever written to your Bambu librar
 | `color` | Color hex (#RRGGBB) |
 | `totalNetWeight` | Initial weight (g) |
 | `netWeight` | Current weight (g) |
-| `filamentName` | Notes (product name, not used as colour label) |
+| `filamentName` | Subtype (the variant beyond the base material, e.g. a custom "Serial" field in BambuStudio) |
 | `note` | Notes |
 
 ### Notes
