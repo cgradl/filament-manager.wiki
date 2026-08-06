@@ -15,6 +15,7 @@ Six stat cards are shown at the top:
 | **Total purchased** | Total filament bought (kg) and total purchase cost (€) |
 | **Printed / spent** | Total filament consumed in prints (kg) and associated cost |
 | **Available** | Current remaining filament across all active spools (kg) and estimated value |
+| **Refill packs** | Shown only when at least one spool is marked as a refill pack — count, weight, and spend for bulk filament bought without a new physical spool |
 | **Total spools** | Count of all spools; broken down into active, empty, and low-stock |
 | **Total prints** | Number of print jobs logged |
 | **Running job** | Live status when a print is in progress (see below) |

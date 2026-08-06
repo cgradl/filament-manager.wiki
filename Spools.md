@@ -52,6 +52,7 @@ Click **Add Spool** and fill in the form:
 |---|---|
 | **Purchase Price** | Total paid for this spool — both `11.59` and `11,59` are accepted; the field shows your configured currency next to it |
 | **Purchase Date** | Date of purchase |
+| **Refill Pack** | Check this when the entry is bulk filament bought without a new physical spool (e.g. refilling filament for a spool you already own), as opposed to a normal purchase that includes one. Shown as a badge on the spool and broken out separately on the Dashboard |
 | **Purchase Location** | Shop or supplier |
 | **Storage Location** | Physical location (shelf, drawer, etc.) |
 
