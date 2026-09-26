@@ -157,7 +157,7 @@ With sync mode **Off** or **Pull**, nothing is ever written to your Bambu librar
 | `totalNetWeight` | Initial weight (g) |
 | `netWeight` | Current weight (g) |
 | `filamentName` | Subtype (the variant beyond the base material, e.g. a custom "Serial" field in BambuStudio) |
-| `note` | Notes |
+| `note` | Notes — with one exception: Bambu has no dedicated color-name field, so pushing a spool with a color name embeds it at the start of the cloud note (`"{color name} — {notes}"`). Importing that same filament back recovers the color name from that pattern instead of leaving it blank; a note that doesn't match the pattern (never written by this app) is left untouched in Notes |
 
 ### Notes
 
