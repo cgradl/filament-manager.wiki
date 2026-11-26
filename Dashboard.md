@@ -18,13 +18,13 @@ Six stat cards are shown at the top:
 | **Refill packs** | Shown only when at least one spool is marked as a refill pack — count, weight, and spend for bulk filament bought without a new physical spool |
 | **Total spools** | Count of all spools; broken down into active, empty, and low-stock |
 | **Total prints** | Number of print jobs logged |
-| **Running job** | Live status when a print is in progress (see below) |
+| **Running jobs** | Live status for each print in progress (see below) |
 
 ---
 
 ## Running Job Card
 
-When a print is active on a connected Bambu printer, a **Running Job** card appears showing:
+When a print is active on a connected Bambu printer, a **Running Job** card appears. If you have several printers printing at the same time, each one gets its own card, with the newest print at the top. Each card shows:
 
 - Print name and printer
 - Stage (e.g. "printing", "heatbed_preheating")
