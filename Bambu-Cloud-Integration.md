@@ -76,6 +76,10 @@ This data becomes the **suggested usages** shown in the confirmation dialog. The
 
 Bambu's N3S/AMS HT units use a different slot-index encoding than standard AMS. Standard AMS encodes the active slot as `ams_id × 4 + slot_id` (0-based); N3S units instead use the raw AMS unit ID directly (values 128–152). Filament Manager handles both encodings, so AMS HT slots are tracked and assigned correctly alongside any standard AMS units on the same printer.
 
+### External Spool
+
+Filament printed from the printer's external spool holder (not from the AMS) is tracked too. The printer reports which filament is set for the external spool, and the cloud task data tells the app when a print used it. If you've assigned a spool to the external holder in **Settings → Printers**, the grams used are suggested for that spool after the print, the same way as for AMS trays. Printers with two external holders (H2D) are supported as well.
+
 ---
 
 ## Live Print Status

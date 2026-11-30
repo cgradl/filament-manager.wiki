@@ -19,7 +19,7 @@ When a Bambu Lab printer is connected via [[Bambu Cloud Integration|Bambu Cloud 
 After a print completes, a **yellow scale icon** appears on the print row. This means the app has suggested grams per tray based on Bambu Cloud data, and is waiting for your confirmation.
 
 Click the scale icon to open the **Log Filament Usage** dialog:
-- Each AMS tray used in the print is listed with the spool that was loaded at the time
+- Each AMS tray used in the print is listed with the spool that was loaded at the time — the external spool holder shows up as **External spool** if the print used it
 - Gram values are pre-filled from the cloud data — verify and adjust if needed
 - Click **Save Usage** to confirm — spool weights are updated immediately
 
@@ -60,9 +60,9 @@ Click **Log Print** to add a print record without a Bambu printer. Useful for:
 Add one row per spool used:
 - Select the spool from the dropdown (shows remaining %)
 - Enter grams used
-- Enter the AMS slot (optional, e.g. `ams1_tray2`)
+- Enter the AMS slot (optional, e.g. `ams1_tray2`, or `ext1` for the external spool)
 
-Click **Load from AMS** to pre-fill rows from the current AMS tray assignments of the selected printer.
+Click **Load from AMS** to pre-fill rows from the current AMS tray assignments of the selected printer (including a spool assigned to the external holder).
 
 ---
 

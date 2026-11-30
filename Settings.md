@@ -62,6 +62,18 @@ The sparkle button is **green** when the currently assigned spool is already the
 
 For a full explanation of how the matching algorithm selects and ranks candidates, see [[Spools#ams-auto-match--how-the-matching-logic-works]].
 
+### External Spool
+
+Below the AMS trays you'll find an **External Spool** row. This is for the spool hanging on the printer's own spool holder — the one that feeds the printer directly instead of going through the AMS. It is always shown, even if your printer has no AMS at all.
+
+- Pick the spool you put on the external holder from the dropdown, just like for an AMS tray
+- If you set the filament type and color for the external spool on the printer's screen (or in Bambu Studio), the row shows it, and the sparkle button can suggest a matching spool
+- Printers with two external holders (e.g. the dual-nozzle H2D) show a second row, **Ext 2**, for the left holder
+
+Once a spool is assigned, prints that use the external spool are handled like AMS prints: the filament used is suggested in the **Log Filament Usage** dialog (or deducted automatically if auto-deduct is on).
+
+Note: the printer does not measure how much filament is left on an external spool, so there is no remaining-% value and no weight sync button for it.
+
 ---
 
 ## Cloud Config
